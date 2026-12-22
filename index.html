@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ucill & Arfa’s Memory Book</title>
+<title>Yusril & Ardhin’s Memory Book</title>
 <meta name="claude:search" content="A static scrapbook memory book for Yusril and Ardhin. Flippable pages hold a letter, polaroid photos, a moments carousel and a timeline, in a vintage brown paper style.">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -35,23 +35,33 @@ ol{list-style:none;margin:0;padding:0 0 0 20px;border-left:3px dashed var(--mera
 li{position:relative;margin-bottom:22px}
 li::before{content:"♥";position:absolute;left:-29px;color:var(--merah)}
 li b{display:block;font:700 1.45rem Caveat,cursive;color:var(--merah)}
+.cover-menu{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 auto 16px;max-width:460px;padding:10px;background:#fbf6ea;border-radius:8px;box-shadow:0 5px 14px #0003;transition:opacity .25s,transform .25s}
+.cover-menu a{color:#38251a;text-decoration:none;font:700 1rem Caveat,cursive;padding:6px 12px;border-radius:5px}
+.cover-menu a:hover,.cover-menu a:focus-visible{background:#ead9c1;outline:none}
+.cover-menu.hidden{display:none}
 nav{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:460px;margin:14px auto 0;color:#fbf6ea}
 button{font:700 1.3rem Caveat,cursive;background:var(--foto);color:var(--tinta);border:0;padding:8px 18px;border-radius:3px;box-shadow:2px 3px 0 #0006;cursor:pointer}
 button:disabled{opacity:.35}button:focus-visible{outline:3px solid #f2c66d}
 .buka{display:block;margin:18px auto 0;background:var(--merah);color:#fff8ec}
 </style></head><body>
 <main id="buku">
+<div class="cover-menu" id="coverMenu" aria-label="Navigasi utama">
+ <a href="index.html">Home</a>
+ <a href="gallery.html">Gallery</a>
+ <a href="about.html">About</a>
+ <a href="contact.html">Contact</a>
+</div>
 <section class="page">
  <span class="stiker" style="top:14px;right:18px">🌼</span><span class="stiker" style="bottom:20px;left:14px">💌</span>
- <h1>Ucil<br>&amp; Arfa</h1>
+ <h1>Yusril<br>&amp; Ardhin</h1>
  <p class="tulis tengah">our memory book</p>
  <figure class="pola" id="sampul"></figure>
  <p class="tulis tengah">since August 18, 2025<br><span id="hari"></span></p>
  <button class="buka" data-go="1">Open the book</button>
 </section>
 <section class="page">
- <h2>For Arfaa</h2>
- <div class="surat tulis">Hi, Ardhin.<br><br>This is a little place to keep our story, from the good photos to the blurry but funny ones.<br><br>There are still many empty pages. Let’s fill them together.<br><br>With love,<br>Ucil</div>
+ <h2>For Ardhin</h2>
+ <div class="surat tulis">Hi, Ardhin.<br><br>This is a little place to keep our story, from the good photos to the blurry but funny ones.<br><br>There are still many empty pages. Let’s fill them together.<br><br>With love,<br>Yusril</div>
  <span class="stiker" style="bottom:24px;right:30px">🌷</span>
 </section>
 <section class="page"><h2>Snippets of our days</h2><div id="foto"></div></section>
@@ -62,7 +72,7 @@ button:disabled{opacity:.35}button:focus-visible{outline:3px solid #f2c66d}
 <nav><button id="prev">Previous</button><span id="no" class="tulis"></span><button id="next">Next</button></nav>
 <script>
 // GANTI DI SINI. Isi "src" dengan foto asli; selama kosong tampil gambar sementara.
-const SAMPUL={src:"",emoji:"👫",teks:"Our"};
+const SAMPUL={src:"",emoji:"👫",teks:"the two of us"};
 const FOTO=[{src:"",emoji:"☕",teks:"first coffee (sample)"},{src:"",emoji:"🌇",teks:"waiting for sunset (sample)"}];
 const MOMEN=[{src:"",emoji:"🍜",teks:"dinner together (sample)"},{src:"",emoji:"🎬",teks:"movie night (sample)"},{src:"",emoji:"🌊",teks:"little getaway (sample)"}];
 const WAKTU=[["August 18, 2025","The day we became us."],["September 2025","Sample: our first date as a couple."],["December 2025","Sample: a little holiday together."],["August 18, 2026","One year together."]];
@@ -75,7 +85,7 @@ $("waktu").innerHTML=WAKTU.map(w=>`<li><b>${w[0]}</b>${w[1]}</li>`).join("");
 const n=new Date(),h=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2025,7,18))/864e5);
 $("hari").textContent=h+" days together";
 const P=[...document.querySelectorAll(".page")];let i=0;
-function ke(x){const b=x<i;i=Math.max(0,Math.min(P.length-1,x));P.forEach((p,k)=>{p.classList.toggle("on",k===i);p.classList.toggle("back",b&&k===i)});$("prev").disabled=!i;$("next").disabled=i===P.length-1;$("no").textContent=(i+1)+" / "+P.length;scrollTo(0,0)}
+function ke(x){const b=x<i;i=Math.max(0,Math.min(P.length-1,x));P.forEach((p,k)=>{p.classList.toggle("on",k===i);p.classList.toggle("back",b&&k===i)});$("prev").disabled=!i;$("next").disabled=i===P.length-1;$("no").textContent=(i+1)+" / "+P.length;$("coverMenu").classList.toggle("hidden",i!==0);scrollTo(0,0)}
 $("prev").onclick=()=>ke(i-1);$("next").onclick=()=>ke(i+1);
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>ke(+b.dataset.go));
 addEventListener("keydown",e=>{if(e.target.id==="geser")return;if(e.key==="ArrowRight")ke(i+1);if(e.key==="ArrowLeft")ke(i-1)});
