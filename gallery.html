@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — FRAME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/gallery.css">
+  <script src="js/main.js" defer></script><script src="js/gallery.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">FR<span>A</span>ME<span class="brand-dot">.</span></a>
+  <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+  <nav class="nav"><a href="index.html">Home</a><a class="active" href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <button class="theme-toggle" aria-label="Ganti tema" title="Ganti tema">◐</button>
+</header>
+<main class="page-shell">
+  <section class="page-intro reveal"><p class="eyebrow">THE COLLECTION · 2026</p><h1>A world in<br><em>little frames.</em></h1><p>Berbagai potongan cerita yang ditemukan di perjalanan dan keseharian.</p></section>
+  <div class="filter-bar reveal" aria-label="Filter galeri">
+    <button class="filter-button active" data-filter="all">All frames <span>08</span></button>
+    <button class="filter-button" data-filter="journey">Journey</button>
+    <button class="filter-button" data-filter="random">Random</button>
+    <button class="filter-button" data-filter="together">Together</button>
+  </div>
+  <section class="masonry" id="gallery-grid">
+    <button class="gallery-item tall reveal" data-category="journey" data-title="The quiet road" data-description="A road that makes you slow down." data-full="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=90"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=850&q=85" alt="Pegunungan yang tenang"><span class="photo-meta"><b>01 / JOURNEY</b><strong>The quiet road ↗</strong></span></button>
+    <button class="gallery-item reveal" data-category="random" data-title="Soft light" data-description="A small detail from an ordinary day." data-full="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=90"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=850&q=85" alt="Bunga dengan cahaya lembut"><span class="photo-meta"><b>02 / RANDOM</b><strong>Soft light ↗</strong></span></button>
+    <button class="gallery-item tall reveal" data-category="together" data-title="Side by side" data-description="The best views are better shared." data-full="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=90"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=850&q=85" alt="Teman-teman menghabiskan waktu bersama"><span class="photo-meta"><b>03 / TOGETHER</b><strong>Side by side ↗</strong></span></button>
+    <button class="gallery-item reveal" data-category="journey" data-title="Open horizon" data-description="Somewhere beyond the familiar." data-full="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=90"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=850&q=85" alt="Lanskap perjalanan"><span class="photo-meta"><b>04 / JOURNEY</b><strong>Open horizon ↗</strong></span></button>
+    <button class="gallery-item reveal" data-category="random" data-title="Quiet corner" data-description="A place to pause for a while." data-full="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=90"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=850&q=85" alt="Sudut kafe"><span class="photo-meta"><b>05 / RANDOM</b><strong>Quiet corner ↗</strong></span></button>
+    <button class="gallery-item tall reveal" data-category="journey" data-title="Into the blue" data-description="A day beside the sea." data-full="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=90"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=850&q=85" alt="Pantai dan laut biru"><span class="photo-meta"><b>06 / JOURNEY</b><strong>Into the blue ↗</strong></span></button>
+    <button class="gallery-item reveal" data-category="together" data-title="Little memories" data-description="Ordinary moments, kept forever." data-full="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1800&q=90"><img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=850&q=85" alt="Momen bersama"><span class="photo-meta"><b>07 / TOGETHER</b><strong>Little memories ↗</strong></span></button>
+    <button class="gallery-item reveal" data-category="random" data-title="After the rain" data-description="A fresh start after a rainy afternoon." data-full="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=90"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=850&q=85" alt="Hutan hijau setelah hujan"><span class="photo-meta"><b>08 / RANDOM</b><strong>After the rain ↗</strong></span></button>
+  </section>
+</main>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" aria-label="Tutup">×</button><button class="lightbox-prev" aria-label="Foto sebelumnya">←</button>
+  <figure><img id="lightbox-image" src="" alt=""><figcaption><strong id="lightbox-title"></strong><span id="lightbox-description"></span></figcaption></figure>
+  <button class="lightbox-next" aria-label="Foto berikutnya">→</button>
+</div>
+<footer class="site-footer"><a class="brand" href="index.html">FRAME<span class="brand-dot">.</span></a><p>Made to keep the moments.</p><span>© <span data-year></span> FRAME</span></footer>
+</body>
+</html>
