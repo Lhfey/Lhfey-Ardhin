@@ -1,136 +1,1542 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3e4034">
 <meta name="description" content="A little scrapbook of memories, photographs, letters, and moments.">
+
 <title>Ucil & Arfa’s Memory Book</title>
-<meta name="description_2" content="A static scrapbook memory book for Yusril and Ardhin. Flippable pages hold a letter, polaroid photos, a moments carousel and a timeline, in a vintage brown paper style.">
+
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+
 <style>
 :root{
- --desk:#3e4034;--desk-deep:#292d27;--paper:#f1e8d8;--paper-light:#faf6ed;
- --ink:#39372f;--muted:#817b6d;--accent:#9a7658;--sage:#78816b;--line:#d8cbb7;
- --shadow:0 24px 65px #171a1645;box-sizing:border-box;color-scheme:light;
- padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+ --desk:#3e4034;
+ --desk-deep:#292d27;
+
+ --paper:#f1e8d8;
+ --paper-light:#faf6ed;
+
+ --ink:#39372f;
+ --muted:#817b6d;
+
+ --accent:#9a7658;
+ --sage:#78816b;
+ --line:#d8cbb7;
+
+ --shadow:0 24px 65px #171a1645;
+
+ box-sizing:border-box;
+ color-scheme:light;
+
+ padding-top:env(safe-area-inset-top,0px);
+ padding-bottom:env(safe-area-inset-bottom,0px);
 }
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;padding:clamp(18px,4vw,42px) 14px 28px;color:var(--ink);font:15px/1.75 'Lora',Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#737765 0%,var(--desk) 48%,var(--desk-deep) 100%);}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");z-index:-1}
-main{width:min(100%,520px);margin:0 auto;position:relative;perspective:1800px;perspective-origin:center center}
-.cover-menu{width:fit-content;max-width:100%;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px;margin:0 auto 18px;padding:7px;background:#f8f3e9eF;border:1px solid #ffffff70;border-radius:999px;box-shadow:0 8px 28px #15181230;opacity:1;transform:translateY(0);transition:opacity .3s ease,transform .3s ease}
-.cover-menu a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 16px;border-radius:999px;color:#555849;text-decoration:none;font:600 14px/1.2 'Lora',Georgia,serif;letter-spacing:.02em;transition:background .25s ease,color .25s ease,transform .25s ease}
-.cover-menu a:hover,.cover-menu a:focus-visible{background:#e7e6d9;color:#343b31;transform:translateY(-1px);outline:none}
-.cover-menu.hidden{display:none}
-.page{display:none;position:relative;min-height:clamp(590px,78vh,760px);padding:clamp(30px,7vw,54px) clamp(22px,6vw,44px);overflow:hidden;border:1px solid #fff9;border-radius:5px 18px 18px 5px;background:linear-gradient(105deg,#e7dcc9 0,#f3eadb 5%,var(--paper) 18%,#f6efe3 100%);box-shadow:var(--shadow);transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;isolation:isolate}
-.page::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.24;background:repeating-linear-gradient(0deg,transparent 0 5px,#9d86651a 5px 6px),linear-gradient(90deg,#8d76501b,transparent 18%,transparent 90%,#8d76500b)}
-.page::after{content:"";position:absolute;top:0;bottom:0;left:0;width:13px;background:linear-gradient(90deg,#8d7251a8,#c8b18d66 42%,transparent);pointer-events:none}
-.page.on{display:block;animation:pageFlipForward .62s cubic-bezier(.22,.72,.25,1) both;will-change:transform,opacity}
-.page.on.back{animation:pageFlipBack .62s cubic-bezier(.22,.72,.25,1) both}
-@keyframes pageFlipForward{0%{opacity:.55;transform:translate3d(0,-18px,0) rotateY(-78deg);box-shadow:0 12px 30px #171a1660}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0);box-shadow:var(--shadow)}}
-@keyframes pageFlipBack{0%{opacity:.55;transform:translate3d(0,-18px,0) rotateY(78deg);box-shadow:0 12px 30px #171a1660}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0);box-shadow:var(--shadow)}}
-.page.on.back{transform-origin:right center;animation:pageFlipBack .62s cubic-bezier(.22,.72,.25,1) both}
-@keyframes pageFlipForward{0%{opacity:.55;transform:rotateY(-78deg);box-shadow:0 12px 30px #171a1660}100%{opacity:1;transform:rotateY(0);box-shadow:var(--shadow)}}
-@keyframes pageFlipBack{0%{opacity:.55;transform:rotateY(78deg);box-shadow:0 12px 30px #171a1660}100%{opacity:1;transform:rotateY(0);box-shadow:var(--shadow)}}
-h1,h2,.tulis,.pola figcaption,li b{font-family:'Caveat',cursive;font-weight:500}
-h1{font-size:clamp(3.5rem,13vw,5.2rem);line-height:.9;text-align:center;letter-spacing:-.035em;margin:25px 0 12px;color:#4c4a3e}
-h2{font-size:clamp(2.5rem,9vw,3.3rem);line-height:1.05;margin:0 0 24px;color:#575b49;transform:rotate(-1deg)}
-.tulis{font-size:clamp(1.45rem,5vw,1.85rem);line-height:1.3}.tengah{text-align:center}
-#sampul{width:min(78%,310px);margin:28px auto 24px}
-.pola{position:relative;width:82%;margin:0 auto 30px;padding:11px 11px 13px;background:var(--paper-light);border:1px solid #fff;box-shadow:0 8px 20px #4b403022,0 2px 5px #4b403018;transform:rotate(-2deg);transition:transform .35s ease,box-shadow .35s ease}
-.pola:nth-of-type(even){transform:rotate(1.8deg)}
-.pola:hover{transform:translateY(-3px) rotate(0);box-shadow:0 13px 25px #4b40302b}
-.pola::before{content:"";position:absolute;top:-10px;left:50%;width:78px;height:21px;margin-left:-39px;background:#d9cda9b8;box-shadow:0 1px 2px #4b403018;transform:rotate(-3deg);z-index:2}
-.gbr{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;font-size:3.4rem;color:#f8f2e7;background:var(--g,linear-gradient(145deg,#c9b99e,#7e806b)) center/cover no-repeat}
-.pola figcaption{font-size:1.55rem;line-height:1.2;text-align:center;padding-top:8px;color:#66604f}
-.stiker{position:absolute;font-size:clamp(1.5rem,6vw,2.2rem);opacity:.82;filter:drop-shadow(0 3px 3px #5d4c3020);transform:rotate(12deg)}
-.surat{position:relative;background:linear-gradient(135deg,#fbf7ed,#f3eadb);padding:clamp(20px,5vw,30px);border:1px solid #fff;box-shadow:0 9px 22px #4b40301a;transform:rotate(.4deg);font-size:clamp(1.35rem,4.7vw,1.65rem);line-height:1.45}
-.geser{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:18px 5px 24px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b7a68d transparent}
-.geser .pola{flex:0 0 min(82%,330px);scroll-snap-align:center;margin:0}
-.geser:focus-visible{outline:2px solid var(--sage);outline-offset:4px}
-ol{list-style:none;margin:0;padding:5px 0 5px 24px;border-left:2px dashed #a18a6e}
-li{position:relative;margin:0 0 25px;padding:0 0 0 4px;color:#5b574c}
-li::before{content:"✦";position:absolute;left:-33px;top:1px;color:#9a7658;font-size:17px}
-li b{display:block;font-size:1.7rem;line-height:1.2;color:#777b62;margin-bottom:3px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;width:min(100%,520px);margin:18px auto 0;color:#f5efe3}
-button{min-height:43px;padding:9px 18px;border:1px solid #ffffff30;border-radius:999px;background:#f4ecdf;color:#4b4a3e;font:600 15px 'Lora',Georgia,serif;box-shadow:0 5px 15px #171a1630;cursor:pointer;transition:transform .2s ease,background .2s ease,opacity .2s ease}
-button:hover:not(:disabled){transform:translateY(-2px);background:#fff9ef}
-button:active:not(:disabled){transform:translateY(0) scale(.98)}
-button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
-button:focus-visible{outline:3px solid #d9c59e;outline-offset:3px}
-nav #no{font:500 1.35rem 'Caveat',cursive;color:#eee5d6;letter-spacing:.06em}
-.buka{display:block;margin:22px auto 0;padding:12px 25px;background:#747d67;color:#fffaf0;border:1px solid #ffffff50;letter-spacing:.02em}
-.buka:hover{background:#626e59!important}
-@media(max-width:420px){body{padding:16px 10px 22px}.page{min-height: min(690px, calc(100svh - 145px));padding:30px 20px 38px}.cover-menu{gap:2px;padding:5px}.cover-menu a{padding:7px 11px;font-size:12px}.pola{width:88%}nav button{padding:8px 13px;font-size:13px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style></head><body>
+
+*,*::before,*::after{
+ box-sizing:inherit;
+}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:env(safe-area-inset-top,0px);
+}
+
+body{
+ margin:0;
+ min-height:100vh;
+
+ padding:clamp(18px,4vw,42px) 14px 28px;
+
+ color:var(--ink);
+ font:15px/1.75 'Lora',Georgia,serif;
+
+ background:
+ radial-gradient(
+  ellipse at 50% 0%,
+  #737765 0%,
+  var(--desk) 48%,
+  var(--desk-deep) 100%
+ );
+}
+
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+
+ pointer-events:none;
+ opacity:.13;
+
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+
+ z-index:-1;
+}
+
+/* =================================
+   BOOK STRUCTURE
+================================= */
+
+main{
+ width:min(100%,520px);
+ margin:0 auto;
+
+ position:relative;
+
+ perspective:1800px;
+ perspective-origin:center center;
+}
+
+#pageStack{
+ position:relative;
+ width:100%;
+
+ transform-style:preserve-3d;
+}
+
+/* =================================
+   COVER MENU
+================================= */
+
+.cover-menu{
+ width:fit-content;
+ max-width:100%;
+
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+
+ gap:5px;
+ margin:0 auto 18px;
+ padding:7px;
+
+ background:#f8f3e9ef;
+ border:1px solid #ffffff70;
+ border-radius:999px;
+
+ box-shadow:0 8px 28px #15181230;
+
+ transition:
+  opacity .3s ease,
+  transform .3s ease;
+}
+
+.cover-menu a{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+
+ min-height:38px;
+ padding:7px 16px;
+
+ border-radius:999px;
+
+ color:#555849;
+ text-decoration:none;
+
+ font:600 14px/1.2 'Lora',Georgia,serif;
+ letter-spacing:.02em;
+
+ transition:
+  background .25s ease,
+  color .25s ease,
+  transform .25s ease;
+}
+
+.cover-menu a:hover,
+.cover-menu a:focus-visible{
+ background:#e7e6d9;
+ color:#343b31;
+
+ transform:translateY(-1px);
+ outline:none;
+}
+
+.cover-menu.hidden{
+ display:none;
+}
+
+/* =================================
+   PHYSICAL PAGE
+================================= */
+
+.page{
+ display:none;
+
+ position:relative;
+ width:100%;
+
+ min-height:clamp(590px,78vh,760px);
+
+ border-radius:5px 18px 18px 5px;
+
+ transform-style:preserve-3d;
+ backface-visibility:visible;
+
+ transform:rotateY(0deg);
+}
+
+.page.active{
+ display:block;
+}
+
+/* =================================
+   FRONT SIDE OF PAGE
+================================= */
+
+.page-front{
+ position:relative;
+ z-index:1;
+
+ min-height:inherit;
+
+ padding:
+  clamp(30px,7vw,54px)
+  clamp(22px,6vw,44px);
+
+ border:1px solid #fff9;
+ border-radius:5px 18px 18px 5px;
+
+ background:
+ linear-gradient(
+  105deg,
+  #e7dcc9 0,
+  #f3eadb 5%,
+  var(--paper) 18%,
+  #f6efe3 100%
+ );
+
+ box-shadow:var(--shadow);
+
+ backface-visibility:hidden;
+ isolation:isolate;
+ overflow:hidden;
+}
+
+/* Texture */
+
+.page-front::before{
+ content:"";
+
+ position:absolute;
+ inset:0;
+
+ z-index:-1;
+ pointer-events:none;
+
+ opacity:.24;
+
+ background:
+  repeating-linear-gradient(
+   0deg,
+   transparent 0 5px,
+   #9d86651a 5px 6px
+  ),
+  linear-gradient(
+   90deg,
+   #8d76501b,
+   transparent 18%,
+   transparent 90%,
+   #8d76500b
+  );
+}
+
+/* Left page binding */
+
+.page-front::after{
+ content:"";
+
+ position:absolute;
+
+ top:0;
+ bottom:0;
+ left:0;
+
+ width:13px;
+
+ background:
+  linear-gradient(
+   90deg,
+   #8d7251a8,
+   #c8b18d66 42%,
+   transparent
+  );
+
+ pointer-events:none;
+}
+
+/* =================================
+   BACK SIDE OF PAGE
+================================= */
+
+.page-back{
+ position:absolute;
+
+ inset:0;
+ z-index:2;
+
+ border:1px solid #fff9;
+ border-radius:5px 18px 18px 5px;
+
+ background:
+  linear-gradient(
+   255deg,
+   #e7dcc9 0,
+   #f3eadb 8%,
+   #f0e6d6 45%,
+   #e9decb 100%
+  );
+
+ transform:rotateY(180deg);
+
+ backface-visibility:hidden;
+ overflow:hidden;
+}
+
+/* Backside paper texture */
+
+.page-back::before{
+ content:"";
+
+ position:absolute;
+ inset:0;
+
+ opacity:.2;
+
+ background:
+  repeating-linear-gradient(
+   0deg,
+   transparent 0 5px,
+   #9d86651a 5px 6px
+  );
+}
+
+/* Shadow near the opposite edge */
+
+.page-back::after{
+ content:"";
+
+ position:absolute;
+
+ top:0;
+ bottom:0;
+ right:0;
+
+ width:13px;
+
+ background:
+  linear-gradient(
+   270deg,
+   #8d725180,
+   #c8b18d55 42%,
+   transparent
+  );
+}
+
+/* =================================
+   PAGE TURN ANIMATION
+================================= */
+
+/* Forward: left-side spine */
+
+.page.turn-forward{
+ transform-origin:left center;
+
+ animation:
+  pageTurnForward .82s cubic-bezier(.65,.05,.35,1) both;
+
+ will-change:transform,box-shadow;
+}
+
+/* Backward: right-side spine */
+
+.page.turn-backward{
+ transform-origin:right center;
+
+ animation:
+  pageTurnBackward .82s cubic-bezier(.65,.05,.35,1) both;
+
+ will-change:transform,box-shadow;
+}
+
+/* Forward rotation */
+
+@keyframes pageTurnForward{
+
+ 0%{
+  transform:rotateY(0deg) translateZ(0);
+
+  box-shadow:
+   0 24px 65px #171a1645;
+ }
+
+ 45%{
+  transform:rotateY(-82deg) translateZ(18px);
+
+  box-shadow:
+   18px 12px 35px #171a1660;
+ }
+
+ 55%{
+  transform:rotateY(-98deg) translateZ(18px);
+
+  box-shadow:
+   18px 12px 35px #171a1660;
+ }
+
+ 100%{
+  transform:rotateY(-180deg) translateZ(0);
+
+  box-shadow:
+   0 4px 14px #171a1620;
+ }
+}
+
+/* Backward rotation */
+
+@keyframes pageTurnBackward{
+
+ 0%{
+  transform:rotateY(0deg) translateZ(0);
+
+  box-shadow:
+   0 24px 65px #171a1645;
+ }
+
+ 45%{
+  transform:rotateY(82deg) translateZ(18px);
+
+  box-shadow:
+   -18px 12px 35px #171a1660;
+ }
+
+ 55%{
+  transform:rotateY(98deg) translateZ(18px);
+
+  box-shadow:
+   -18px 12px 35px #171a1660;
+ }
+
+ 100%{
+  transform:rotateY(180deg) translateZ(0);
+
+  box-shadow:
+   0 4px 14px #171a1620;
+ }
+}
+
+/* =================================
+   TYPOGRAPHY
+================================= */
+
+h1,h2,.tulis,.pola figcaption,li b{
+ font-family:'Caveat',cursive;
+ font-weight:500;
+}
+
+h1{
+ font-size:clamp(3.5rem,13vw,5.2rem);
+ line-height:.9;
+
+ text-align:center;
+ letter-spacing:-.035em;
+
+ margin:25px 0 12px;
+ color:#4c4a3e;
+}
+
+h2{
+ font-size:clamp(2.5rem,9vw,3.3rem);
+ line-height:1.05;
+
+ margin:0 0 24px;
+
+ color:#575b49;
+
+ transform:rotate(-1deg);
+}
+
+.tulis{
+ font-size:clamp(1.45rem,5vw,1.85rem);
+ line-height:1.3;
+}
+
+.tengah{
+ text-align:center;
+}
+
+/* =================================
+   PHOTOS
+================================= */
+
+#sampul{
+ width:min(78%,310px);
+ margin:28px auto 24px;
+}
+
+.pola{
+ position:relative;
+
+ width:82%;
+ margin:0 auto 30px;
+
+ padding:11px 11px 13px;
+
+ background:var(--paper-light);
+
+ border:1px solid #fff;
+
+ box-shadow:
+  0 8px 20px #4b403022,
+  0 2px 5px #4b403018;
+
+ transform:rotate(-2deg);
+
+ transition:
+  transform .35s ease,
+  box-shadow .35s ease;
+}
+
+.pola:nth-of-type(even){
+ transform:rotate(1.8deg);
+}
+
+.pola:hover{
+ transform:translateY(-3px) rotate(0);
+
+ box-shadow:
+  0 13px 25px #4b40302b;
+}
+
+.pola::before{
+ content:"";
+
+ position:absolute;
+
+ top:-10px;
+ left:50%;
+
+ width:78px;
+ height:21px;
+
+ margin-left:-39px;
+
+ background:#d9cda9b8;
+ box-shadow:0 1px 2px #4b403018;
+
+ transform:rotate(-3deg);
+
+ z-index:2;
+}
+
+.gbr{
+ aspect-ratio:4/3;
+
+ display:grid;
+ place-items:center;
+
+ overflow:hidden;
+
+ font-size:3.4rem;
+ color:#f8f2e7;
+
+ background:
+  var(--g,linear-gradient(145deg,#c9b99e,#7e806b))
+  center/cover no-repeat;
+}
+
+.pola figcaption{
+ font-size:1.55rem;
+ line-height:1.2;
+
+ text-align:center;
+
+ padding-top:8px;
+
+ color:#66604f;
+}
+
+/* =================================
+   DECORATIONS
+================================= */
+
+.stiker{
+ position:absolute;
+
+ font-size:clamp(1.5rem,6vw,2.2rem);
+
+ opacity:.82;
+
+ filter:drop-shadow(0 3px 3px #5d4c3020);
+
+ transform:rotate(12deg);
+}
+
+/* =================================
+   LETTER
+================================= */
+
+.surat{
+ position:relative;
+
+ background:
+  linear-gradient(135deg,#fbf7ed,#f3eadb);
+
+ padding:clamp(20px,5vw,30px);
+
+ border:1px solid #fff;
+
+ box-shadow:0 9px 22px #4b40301a;
+
+ transform:rotate(.4deg);
+
+ font-size:clamp(1.35rem,4.7vw,1.65rem);
+ line-height:1.45;
+}
+
+/* =================================
+   HORIZONTAL GALLERY
+================================= */
+
+.geser{
+ display:flex;
+
+ gap:18px;
+
+ overflow-x:auto;
+
+ scroll-snap-type:x mandatory;
+ scroll-behavior:smooth;
+
+ padding:18px 5px 24px;
+
+ overscroll-behavior-x:contain;
+
+ scrollbar-width:thin;
+ scrollbar-color:#b7a68d transparent;
+}
+
+.geser .pola{
+ flex:0 0 min(82%,330px);
+
+ scroll-snap-align:center;
+
+ margin:0;
+}
+
+.geser:focus-visible{
+ outline:2px solid var(--sage);
+ outline-offset:4px;
+}
+
+/* =================================
+   TIMELINE
+================================= */
+
+ol{
+ list-style:none;
+
+ margin:0;
+
+ padding:5px 0 5px 24px;
+
+ border-left:2px dashed #a18a6e;
+}
+
+li{
+ position:relative;
+
+ margin:0 0 25px;
+
+ padding:0 0 0 4px;
+
+ color:#5b574c;
+}
+
+li::before{
+ content:"✦";
+
+ position:absolute;
+
+ left:-33px;
+ top:1px;
+
+ color:#9a7658;
+
+ font-size:17px;
+}
+
+li b{
+ display:block;
+
+ font-size:1.7rem;
+ line-height:1.2;
+
+ color:#777b62;
+
+ margin-bottom:3px;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+nav{
+ display:flex;
+
+ justify-content:space-between;
+ align-items:center;
+
+ gap:12px;
+
+ width:min(100%,520px);
+
+ margin:18px auto 0;
+
+ color:#f5efe3;
+}
+
+button{
+ min-height:43px;
+
+ padding:9px 18px;
+
+ border:1px solid #ffffff30;
+ border-radius:999px;
+
+ background:#f4ecdf;
+ color:#4b4a3e;
+
+ font:600 15px 'Lora',Georgia,serif;
+
+ box-shadow:0 5px 15px #171a1630;
+
+ cursor:pointer;
+
+ transition:
+  transform .2s ease,
+  background .2s ease,
+  opacity .2s ease;
+}
+
+button:hover:not(:disabled){
+ transform:translateY(-2px);
+ background:#fff9ef;
+}
+
+button:active:not(:disabled){
+ transform:translateY(0) scale(.98);
+}
+
+button:disabled{
+ opacity:.35;
+ cursor:not-allowed;
+ box-shadow:none;
+}
+
+button:focus-visible{
+ outline:3px solid #d9c59e;
+ outline-offset:3px;
+}
+
+nav #no{
+ font:500 1.35rem 'Caveat',cursive;
+
+ color:#eee5d6;
+
+ letter-spacing:.06em;
+}
+
+/* Cover button */
+
+.buka{
+ display:block;
+
+ margin:22px auto 0;
+
+ padding:12px 25px;
+
+ background:#747d67;
+ color:#fffaf0;
+
+ border:1px solid #ffffff50;
+
+ letter-spacing:.02em;
+}
+
+.buka:hover{
+ background:#626e59!important;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media(max-width:420px){
+
+ body{
+  padding:16px 10px 22px;
+ }
+
+ .page{
+  min-height:min(690px,calc(100svh - 145px));
+ }
+
+ .page-front{
+  padding:30px 20px 38px;
+ }
+
+ .cover-menu{
+  gap:2px;
+  padding:5px;
+ }
+
+ .cover-menu a{
+  padding:7px 11px;
+  font-size:12px;
+ }
+
+ .pola{
+  width:88%;
+ }
+
+ nav button{
+  padding:8px 13px;
+  font-size:13px;
+ }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media(prefers-reduced-motion:reduce){
+
+ *,
+ *::before,
+ *::after{
+  scroll-behavior:auto!important;
+
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+
+  transition-duration:.01ms!important;
+ }
+}
+
+</style>
+</head>
+
+<body>
+
 <main id="buku">
-<div class="cover-menu" id="coverMenu" aria-label="Navigasi utama">
+
+<!-- =================================
+     MAIN MENU
+================================= -->
+
+<div class="cover-menu" id="coverMenu" aria-label="Main navigation">
+
  <a href="index.html">Home</a>
  <a href="gallery.html">Gallery</a>
  <a href="about.html">About</a>
  <a href="contact.html">Contact</a>
+
 </div>
+
+
+<!-- =================================
+     PAGE STACK
+================================= -->
+
+<div id="pageStack">
+
+
+<!-- =================================
+     PAGE 1: COVER
+================================= -->
+
 <section class="page">
- <span class="stiker" style="top:14px;right:18px">🌼</span><span class="stiker" style="bottom:20px;left:14px">💌</span>
- <h1>Ucil<br>&amp; Arfa</h1>
- <p class="tulis tengah">our memory book</p>
- <figure class="pola" id="sampul"></figure>
- <p class="tulis tengah">since August 18, 2025<br><span id="hari"></span></p>
- <button class="buka" data-go="1">Open the book</button>
+
+ <div class="page-front">
+
+  <span class="stiker" style="top:14px;right:18px">🌼</span>
+  <span class="stiker" style="bottom:20px;left:14px">💌</span>
+
+  <h1>Ucil<br>&amp; Arfa</h1>
+
+  <p class="tulis tengah">our memory book</p>
+
+  <figure class="pola" id="sampul"></figure>
+
+  <p class="tulis tengah">
+   since August 18, 2025
+   <br>
+   <span id="hari"></span>
+  </p>
+
+  <button class="buka" data-go="1">
+   Open the book
+  </button>
+
+ </div>
+
+ <div class="page-back" aria-hidden="true"></div>
+
 </section>
+
+
+<!-- =================================
+     PAGE 2: LETTER
+================================= -->
+
 <section class="page">
- <h2>For Arfa</h2>
- <div class="surat tulis">Hii, Faa!!.<br><br>This is a little place to keep our story, from the good photos to the blurry but funny ones.<br><br>There are still many empty pages. Let’s fill them together.<br><br>With love,<br>Ucill</div>
- <span class="stiker" style="bottom:24px;right:30px">🌷</span>
+
+ <div class="page-front">
+
+  <h2>For Arfa</h2>
+
+  <div class="surat tulis">
+
+   Hii, Faa!!.
+
+   <br><br>
+
+   This is a little place to keep our story, from the good photos to the blurry but funny ones.
+
+   <br><br>
+
+   There are still many empty pages. Let’s fill them together.
+
+   <br><br>
+
+   With love,
+   <br>
+   Ucill
+
+  </div>
+
+  <span class="stiker" style="bottom:24px;right:30px">🌷</span>
+
+ </div>
+
+ <div class="page-back" aria-hidden="true"></div>
+
 </section>
-<section class="page"><h2>Snippets of our days</h2><div id="foto"></div></section>
-<section class="page"><h2>Favorite moments</h2><div class="geser" id="geser" tabindex="0"></div><p class="tulis tengah">swipe sideways ✎</p><span class="stiker" style="bottom:30px;left:30px">🎞️</span></section>
-<section class="page"><h2>Our journey</h2><ol id="waktu"></ol></section>
-<section class="page tengah"><h2>To be continued…</h2><p class="tulis">Here’s to more laughs, more trips, and more photos of us in the pages ahead.</p><p style="font-size:4rem">🤎</p><button data-go="0">Back to the cover</button></section>
+
+
+<!-- =================================
+     PAGE 3: PHOTO COLLECTION
+================================= -->
+
+<section class="page">
+
+ <div class="page-front">
+
+  <h2>Snippets of our days</h2>
+
+  <div id="foto"></div>
+
+ </div>
+
+ <div class="page-back" aria-hidden="true"></div>
+
+</section>
+
+
+<!-- =================================
+     PAGE 4: FAVORITE MOMENTS
+================================= -->
+
+<section class="page">
+
+ <div class="page-front">
+
+  <h2>Favorite moments</h2>
+
+  <div class="geser" id="geser" tabindex="0"></div>
+
+  <p class="tulis tengah">swipe sideways ✎</p>
+
+  <span class="stiker" style="bottom:30px;left:30px">🎞️</span>
+
+ </div>
+
+ <div class="page-back" aria-hidden="true"></div>
+
+</section>
+
+
+<!-- =================================
+     PAGE 5: TIMELINE
+================================= -->
+
+<section class="page">
+
+ <div class="page-front">
+
+  <h2>Our journey</h2>
+
+  <ol id="waktu"></ol>
+
+ </div>
+
+ <div class="page-back" aria-hidden="true"></div>
+
+</section>
+
+
+<!-- =================================
+     PAGE 6: ENDING
+================================= -->
+
+<section class="page tengah">
+
+ <div class="page-front">
+
+  <h2>To be continued…</h2>
+
+  <p class="tulis">
+   Here’s to more laughs, more trips, and more photos of us in the pages ahead.
+  </p>
+
+  <p style="font-size:4rem">🤎</p>
+
+  <button data-go="0">
+   Back to the cover
+  </button>
+
+ </div>
+
+ <div class="page-back" aria-hidden="true"></div>
+
+</section>
+
+
+</div>
 </main>
-<nav aria-label="Navigasi halaman"><button id="prev" type="button">Previous</button><span id="no" class="tulis" aria-live="polite"></span><button id="next" type="button">Next</button></nav>
+
+
+<!-- =================================
+     BOTTOM NAVIGATION
+================================= -->
+
+<nav aria-label="Page navigation">
+
+ <button id="prev" type="button">
+  Previous
+ </button>
+
+ <span id="no" class="tulis" aria-live="polite"></span>
+
+ <button id="next" type="button">
+  Next
+ </button>
+
+</nav>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
 <script>
-// GANTI DI SINI. Isi "src" dengan foto asli; selama kosong tampil gambar sementara.
-const SAMPUL={src:"assets/images/our_photo.webp",emoji:"👫",teks:"Couple forever <3"};
-const FOTO=[{src:"",emoji:"☕",teks:"first coffee (sample)"},{src:"",emoji:"🌇",teks:"waiting for sunset (sample)"}];
-const MOMEN=[{src:"",emoji:"🍜",teks:"dinner together (sample)"},{src:"",emoji:"🎬",teks:"movie night (sample)"},{src:"",emoji:"🌊",teks:"little getaway (sample)"}];
-const WAKTU=[["August 18, 2025","The day we became us."],["September 2025","Sample: our first date as a couple."],["December 2025","Sample: a little holiday together."],["August 18, 2026","One year together."]];
+
+/* =================================
+   1. PHOTO CONFIGURATION
+================================= */
+
+// GANTI DI SINI.
+// Isi src dengan lokasi foto asli.
+
+const SAMPUL={
+ src:"assets/images/our_photo.webp",
+ emoji:"👫",
+ teks:"Couple forever <3"
+};
+
+const FOTO=[
+
+ {
+  src:"",
+  emoji:"☕",
+  teks:"first coffee (sample)"
+ },
+
+ {
+  src:"",
+  emoji:"🌇",
+  teks:"waiting for sunset (sample)"
+ }
+
+];
+
+const MOMEN=[
+
+ {
+  src:"",
+  emoji:"🍜",
+  teks:"dinner together (sample)"
+ },
+
+ {
+  src:"",
+  emoji:"🎬",
+  teks:"movie night (sample)"
+ },
+
+ {
+  src:"",
+  emoji:"🌊",
+  teks:"little getaway (sample)"
+ }
+
+];
+
+
+/* =================================
+   2. TIMELINE CONFIGURATION
+================================= */
+
+const WAKTU=[
+
+ ["August 18, 2025","The day we became us."],
+
+ ["September 2025","Sample: our first date as a couple."],
+
+ ["December 2025","Sample: a little holiday together."],
+
+ ["August 18, 2026","One year together."]
+
+];
+
+
+/* =================================
+   3. HELPER
+================================= */
+
 const $=id=>document.getElementById(id);
-const isi=f=>`<div class="gbr" style="--g:${f.src?`url('${f.src}')`:'linear-gradient(160deg,#d9c3a0,#96704f)'}">${f.src?'':f.emoji}</div><figcaption>${f.teks}</figcaption>`;
+
+
+/* =================================
+   4. PHOTO RENDERING
+================================= */
+
+const isi=f=>`
+
+ <div
+  class="gbr"
+  style="--g:${
+   f.src
+    ? `url('${f.src}')`
+    : 'linear-gradient(160deg,#d9c3a0,#96704f)'
+  }"
+ >
+  ${f.src?'':f.emoji}
+ </div>
+
+ <figcaption>${f.teks}</figcaption>
+
+`;
+
+
+// Cover
+
 $("sampul").innerHTML=isi(SAMPUL);
-$("foto").innerHTML=FOTO.map(f=>`<figure class="pola">${isi(f)}</figure>`).join("");
-$("geser").innerHTML=MOMEN.map(f=>`<figure class="pola">${isi(f)}</figure>`).join("");
-$("waktu").innerHTML=WAKTU.map(w=>`<li><b>${w[0]}</b>${w[1]}</li>`).join("");
-const n=new Date(),h=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2025,7,18))/864e5);
+
+
+// Photo collection
+
+$("foto").innerHTML=FOTO
+ .map(f=>`
+  <figure class="pola">
+   ${isi(f)}
+  </figure>
+ `)
+ .join("");
+
+
+// Favorite moments
+
+$("geser").innerHTML=MOMEN
+ .map(f=>`
+  <figure class="pola">
+   ${isi(f)}
+  </figure>
+ `)
+ .join("");
+
+
+// Timeline
+
+$("waktu").innerHTML=WAKTU
+ .map(w=>`
+  <li>
+   <b>${w[0]}</b>
+   ${w[1]}
+  </li>
+ `)
+ .join("");
+
+
+/* =================================
+   5. RELATIONSHIP COUNTER
+================================= */
+
+const n=new Date();
+
+const h=Math.floor(
+
+ (
+  Date.UTC(
+   n.getFullYear(),
+   n.getMonth(),
+   n.getDate()
+  )
+
+  -
+
+  Date.UTC(2025,7,18)
+
+ )/864e5
+
+);
+
 $("hari").textContent=h+" days together";
-const P=[...document.querySelectorAll(".page")];let i=-1;
-let pageFrame=0;
-function ke(x){
- const previous=i;
- const target=Math.max(0,Math.min(P.length-1,x));
- if(target===i)return;
- i=target;
- const backwards=i<previous;
- cancelAnimationFrame(pageFrame);
- P.forEach(p=>p.classList.remove("on","back"));
- // Dua frame memberi browser kesempatan menyelesaikan perubahan display
- // sebelum animasi halaman baru dimulai.
- pageFrame=requestAnimationFrame(()=>{
-  pageFrame=requestAnimationFrame(()=>{
-   const active=P[i];
-   if(backwards)active.classList.add("back");
-   active.classList.add("on");
-  });
- });
- $("prev").disabled=!i;
- $("next").disabled=i===P.length-1;
- $("no").textContent=(i+1)+" / "+P.length;
- $("coverMenu").classList.toggle("hidden",i!==0);
+
+
+/* =================================
+   6. PAGE CONFIGURATION
+================================= */
+
+const P=[
+ ...document.querySelectorAll(".page")
+];
+
+const STACK=$("pageStack");
+
+let i=-1;
+
+let isTurning=false;
+
+
+/* =================================
+   7. NAVIGATION UI
+================================= */
+
+function updateNavigation(){
+
+ $("prev").disabled=
+  isTurning || i===0;
+
+ $("next").disabled=
+  isTurning || i===P.length-1;
+
+ $("no").textContent=
+  (i+1)+" / "+P.length;
+
+ $("coverMenu").classList.toggle(
+  "hidden",
+  i!==0
+ );
+
 }
-$("prev").onclick=()=>ke(i-1);$("next").onclick=()=>ke(i+1);
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>ke(+b.dataset.go));
-addEventListener("keydown",e=>{if(e.target.id==="geser")return;if(e.key==="ArrowRight")ke(i+1);if(e.key==="ArrowLeft")ke(i-1)});
-ke(0);
+
+
+/* =================================
+   8. PAGE CLEANUP
+================================= */
+
+function clearPageStyles(page){
+
+ page.style.display="";
+ page.style.position="";
+ page.style.top="";
+ page.style.left="";
+ page.style.width="";
+ page.style.height="";
+ page.style.zIndex="";
+}
+
+
+/* =================================
+   9. FINISH PAGE TURN
+================================= */
+
+function finishTurn(outgoing,incoming){
+
+ // Remove outgoing animation.
+
+ outgoing.classList.remove(
+  "turn-forward",
+  "turn-backward",
+  "active"
+ );
+
+ // Hide old page.
+
+ outgoing.style.display="none";
+
+ // Reset inline styles.
+
+ clearPageStyles(outgoing);
+ clearPageStyles(incoming);
+
+ // Activate the new page.
+
+ incoming.classList.add("active");
+
+ // Restore automatic stack height.
+
+ STACK.style.minHeight="";
+
+ // Allow navigation again.
+
+ isTurning=false;
+
+ updateNavigation();
+
+}
+
+
+/* =================================
+   10. MAIN PAGE TURN FUNCTION
+================================= */
+
+function ke(x,animate=true){
+
+ // Prevent overlapping animations.
+
+ if(isTurning)return;
+
+
+ // Calculate target page.
+
+ const target=Math.max(
+  0,
+  Math.min(P.length-1,x)
+ );
+
+ // Stop if destination is current page.
+
+ if(target===i)return;
+
+
+ // Initial page or instant navigation.
+
+ if(i===-1 || !animate){
+
+  P.forEach(page=>{
+
+   page.classList.remove(
+    "active",
+    "turn-forward",
+    "turn-backward"
+   );
+
+   clearPageStyles(page);
+
+  });
+
+  i=target;
+
+  P[i].classList.add("active");
+
+  updateNavigation();
+
+  return;
+
+ }
+
+
+ // Determine turning direction.
+
+ const backwards=target<i;
+
+
+ // Get current and destination pages.
+
+ const outgoing=P[i];
+ const incoming=P[target];
+
+
+ // Show incoming page underneath outgoing page.
+
+ incoming.style.display="block";
+ incoming.style.zIndex="1";
+
+
+ // Measure both pages before changing positioning.
+
+ const oldHeight=
+  outgoing.getBoundingClientRect().height;
+
+ const newHeight=
+  incoming.getBoundingClientRect().height;
+
+ const maxHeight=Math.max(
+  oldHeight,
+  newHeight
+ );
+
+
+ // Preserve book stack height during transition.
+
+ STACK.style.minHeight=
+  maxHeight+"px";
+
+
+ // Place outgoing page above incoming page.
+
+ outgoing.style.display="block";
+ outgoing.style.position="absolute";
+
+ outgoing.style.top="0";
+ outgoing.style.left="0";
+
+ outgoing.style.width="100%";
+ outgoing.style.height=maxHeight+"px";
+
+ outgoing.style.zIndex="2";
+
+
+ // The previous page is no longer the active static page.
+
+ outgoing.classList.remove("active");
+
+
+ // Update current index.
+
+ i=target;
+
+ isTurning=true;
+
+ updateNavigation();
+
+
+ // Listen for animation completion.
+
+ const animationName=backwards
+  ? "pageTurnBackward"
+  : "pageTurnForward";
+
+
+ function onAnimationEnd(event){
+
+  if(event.target!==outgoing)return;
+
+  if(event.animationName!==animationName)return;
+
+  finishTurn(outgoing,incoming);
+
+ }
+
+
+ outgoing.addEventListener(
+  "animationend",
+  onAnimationEnd,
+  {once:true}
+ );
+
+
+ // Start physical page-turn animation.
+
+ outgoing.classList.add(
+  backwards
+   ? "turn-backward"
+   : "turn-forward"
+ );
+
+
+}
+
+
+/* =================================
+   11. BUTTON NAVIGATION
+================================= */
+
+$("prev").onclick=()=>{
+ ke(i-1);
+};
+
+$("next").onclick=()=>{
+ ke(i+1);
+};
+
+
+// Direct page navigation.
+
+document.querySelectorAll("[data-go]")
+ .forEach(button=>{
+
+  button.onclick=()=>{
+
+   ke(+button.dataset.go);
+
+  };
+
+ });
+
+
+/* =================================
+   12. KEYBOARD NAVIGATION
+================================= */
+
+addEventListener("keydown",e=>{
+
+ // Preserve horizontal gallery scrolling.
+
+ if(
+  e.target.closest &&
+  e.target.closest("#geser")
+ ){
+  return;
+ }
+
+ // Ignore navigation while interacting
+ // with editable controls.
+
+ if(
+  e.target.matches("input,textarea,select") ||
+  e.target.isContentEditable
+ ){
+  return;
+ }
+
+
+ if(e.key==="ArrowRight"){
+
+  e.preventDefault();
+
+  ke(i+1);
+
+ }
+
+
+ if(e.key==="ArrowLeft"){
+
+  e.preventDefault();
+
+  ke(i-1);
+
+ }
+
+});
+
+
+/* =================================
+   13. INITIALIZE
+================================= */
+
+// Show the cover immediately.
+// No initial page-turn animation.
+
+ke(0,false);
+
 </script>
-</body></html>
+
+</body>
+</html>
