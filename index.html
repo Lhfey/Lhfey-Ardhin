@@ -29,6 +29,9 @@ main{width:min(100%,520px);margin:0 auto;position:relative;perspective:1800px;pe
 .page.on.back{animation:pageFlipBack .62s cubic-bezier(.22,.72,.25,1) both}
 @keyframes pageFlipForward{0%{opacity:.55;transform:translate3d(0,-18px,0) rotateY(-78deg);box-shadow:0 12px 30px #171a1660}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0);box-shadow:var(--shadow)}}
 @keyframes pageFlipBack{0%{opacity:.55;transform:translate3d(0,-18px,0) rotateY(78deg);box-shadow:0 12px 30px #171a1660}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0);box-shadow:var(--shadow)}}
+.page.on.back{transform-origin:right center;animation:pageFlipBack .62s cubic-bezier(.22,.72,.25,1) both}
+@keyframes pageFlipForward{0%{opacity:.55;transform:rotateY(-78deg);box-shadow:0 12px 30px #171a1660}100%{opacity:1;transform:rotateY(0);box-shadow:var(--shadow)}}
+@keyframes pageFlipBack{0%{opacity:.55;transform:rotateY(78deg);box-shadow:0 12px 30px #171a1660}100%{opacity:1;transform:rotateY(0);box-shadow:var(--shadow)}}
 h1,h2,.tulis,.pola figcaption,li b{font-family:'Caveat',cursive;font-weight:500}
 h1{font-size:clamp(3.5rem,13vw,5.2rem);line-height:.9;text-align:center;letter-spacing:-.035em;margin:25px 0 12px;color:#4c4a3e}
 h2{font-size:clamp(2.5rem,9vw,3.3rem);line-height:1.05;margin:0 0 24px;color:#575b49;transform:rotate(-1deg)}
@@ -89,7 +92,7 @@ nav #no{font:500 1.35rem 'Caveat',cursive;color:#eee5d6;letter-spacing:.06em}
 <nav aria-label="Navigasi halaman"><button id="prev" type="button">Previous</button><span id="no" class="tulis" aria-live="polite"></span><button id="next" type="button">Next</button></nav>
 <script>
 // GANTI DI SINI. Isi "src" dengan foto asli; selama kosong tampil gambar sementara.
-const SAMPUL={src:"",emoji:"👫",teks:"the two of us"};
+const SAMPUL={src:"assets/images/our_photo.webp",emoji:"👫",teks:"Couple forever <3"};
 const FOTO=[{src:"",emoji:"☕",teks:"first coffee (sample)"},{src:"",emoji:"🌇",teks:"waiting for sunset (sample)"}];
 const MOMEN=[{src:"",emoji:"🍜",teks:"dinner together (sample)"},{src:"",emoji:"🎬",teks:"movie night (sample)"},{src:"",emoji:"🌊",teks:"little getaway (sample)"}];
 const WAKTU=[["August 18, 2025","The day we became us."],["September 2025","Sample: our first date as a couple."],["December 2025","Sample: a little holiday together."],["August 18, 2026","One year together."]];
