@@ -26,6 +26,9 @@ main{width:min(100%,520px);margin:0 auto;position:relative;perspective:1800px;pe
 .page::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.24;background:repeating-linear-gradient(0deg,transparent 0 5px,#9d86651a 5px 6px),linear-gradient(90deg,#8d76501b,transparent 18%,transparent 90%,#8d76500b)}
 .page::after{content:"";position:absolute;top:0;bottom:0;left:0;width:13px;background:linear-gradient(90deg,#8d7251a8,#c8b18d66 42%,transparent);pointer-events:none}
 .page.on{display:block;animation:pageFlipForward .62s cubic-bezier(.22,.72,.25,1) both;will-change:transform,opacity}
+.page.on.back{animation:pageFlipBack .62s cubic-bezier(.22,.72,.25,1) both}
+@keyframes pageFlipForward{0%{opacity:.55;transform:translate3d(0,-18px,0) rotateY(-78deg);box-shadow:0 12px 30px #171a1660}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0);box-shadow:var(--shadow)}}
+@keyframes pageFlipBack{0%{opacity:.55;transform:translate3d(0,-18px,0) rotateY(78deg);box-shadow:0 12px 30px #171a1660}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0);box-shadow:var(--shadow)}}
 .page.on.back{transform-origin:right center;animation:pageFlipBack .62s cubic-bezier(.22,.72,.25,1) both}
 @keyframes pageFlipForward{0%{opacity:.55;transform:rotateY(-78deg);box-shadow:0 12px 30px #171a1660}100%{opacity:1;transform:rotateY(0);box-shadow:var(--shadow)}}
 @keyframes pageFlipBack{0%{opacity:.55;transform:rotateY(78deg);box-shadow:0 12px 30px #171a1660}100%{opacity:1;transform:rotateY(0);box-shadow:var(--shadow)}}
